@@ -1,0 +1,159 @@
+<!--
+  EXAMPLE BODY. Every number, food and date below is invented to show the markup.
+  Copy the structure, never the values: each figure in a real body must come from analyze.py.
+  - One <section class="card"> per card. Delete cards whose data is missing or unreliable.
+  - data-img="name": sections sharing a name are rendered onto one Instagram image
+    (keep them adjacent). Without it, a section gets its own image named after its eyebrow.
+  - {{HM}} {{CAL}} {{MM}} {{WT}} {{EX}} {{ST}} {{HM_LO}} {{HM_HI}} are filled in by build.py.
+  - Rank bars: width = that row's share / the top row's share, as a percentage.
+  - Tiles hold one number and a short label. Three per row reads best; four becomes 2x2 on images.
+-->
+<section class="card hero" data-img="overview">
+  <p class="eyebrow">1 Jan – 20 Dec 2026 · 354 days</p>
+  <h1>Your 2026 rewind</h1>
+  <p class="sub">One sentence that tells the arc of the period: the phases, in order.</p>
+  <div class="tiles">
+    <div class="tile"><b>331</b><span>days logged</span></div>
+    <div class="tile"><b>290</b><span>weigh-ins</span></div>
+    <div class="tile"><b>412</b><span>different foods</span></div>
+    <div class="tile"><b>2.84<small>M</small></b><span>steps</span></div>
+  </div>
+</section>
+
+<section class="card" data-img="overview">
+  <p class="eyebrow"><i style="background:var(--cal)"></i>Consistency</p>
+  <h2>331 of 354 days logged</h2>
+  <p class="sub">One or two facts about the logging pattern (longest streak, where the gaps were). Brighter squares are higher-intake days.</p>
+  <div class="chartwrap">{{HM}}</div>
+  <div class="legend"><span>{{HM_LO}} kcal <span class="scale"><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><i class="h5"></i></span> {{HM_HI}}+</span><span>Grey squares are days without a log</span></div>
+</section>
+
+<section class="card">
+  <p class="eyebrow"><i style="background:var(--cal)"></i>Calories</p>
+  <h2>Energy balance: 120 kcal under expenditure</h2>
+  <p class="sub">Average intake was 2,480 kcal against 2,600 kcal of expenditure.</p>
+  <div class="legend"><span><i style="background:var(--cal)"></i>Weekly average intake</span><span><i class="l" style="background:var(--ex)"></i>Expenditure</span></div>
+  <div class="chartwrap">{{CAL}}<div class="tip"></div></div>
+  <div class="tiles">
+    <div class="tile"><b>821,000</b><span>kcal logged</span></div>
+    <div class="tile"><b>3,940</b><span>highest intake, 14 Mar</span></div>
+    <div class="tile"><b>Saturday</b><span>highest-intake weekday, 2,710 avg</span></div>
+    <div class="tile"><b>2,890</b><span>average intake in July, the peak</span></div>
+  </div>
+</section>
+
+<section class="card">
+  <p class="eyebrow"><i style="background:var(--pro)"></i>Macros</p>
+  <h2>A balanced split, with protein at 28%</h2>
+  <div class="split" role="img" aria-label="Share of calories: protein 28%, fat 30%, carbs 42%">
+    <div style="flex:28;background:var(--pro)">28%</div><div style="flex:30;background:var(--fat)">30%</div><div style="flex:42;background:var(--carb)">42%</div>
+  </div>
+  <div class="macros">
+    <div class="tile"><span class="k"><i style="background:var(--pro)"></i>Protein</span><b>172<small>g/day</small></b><span>56.9 kg in total</span></div>
+    <div class="tile"><span class="k"><i style="background:var(--fat)"></i>Fat</span><b>83<small>g/day</small></b><span>27.5 kg in total</span></div>
+    <div class="tile"><span class="k"><i style="background:var(--carb)"></i>Carbs</span><b>260<small>g/day</small></b><span>86.1 kg in total</span></div>
+  </div>
+  <p class="sub">Monthly averages, in grams per day:</p>
+  <div class="mm">{{MM}}</div>
+  <div class="tiles">
+    <div class="tile"><b>2.1<small>g/kg</small></b><span>protein per kg of body weight, daily average</span></div>
+    <div class="tile"><b>241<small>g</small></b><span>highest protein day, 3 May</span></div>
+    <div class="tile"><b>512<small>g</small></b><span>highest carb day, 14 Mar</span></div>
+  </div>
+  <p class="sub">One or two sentences on what moved and what held steady across the phases.</p>
+</section>
+
+<section class="card">
+  <p class="eyebrow"><i style="background:var(--pro)"></i>Protein sources</p>
+  <h2>Chicken breast supplied 19% of your protein</h2>
+  <p class="sub">Share of total protein intake (56.9 kg), by food:</p>
+  <div class="rank">
+    <div><i>1</i>Chicken breast<span><u style="width:100%;background:var(--pro)"></u></span><b>19%</b></div>
+    <div><i>2</i>Whey protein<span><u style="width:73.7%;background:var(--pro)"></u></span><b>14%</b></div>
+    <div><i>3</i>Eggs<span><u style="width:42.1%;background:var(--pro)"></u></span><b>8%</b></div>
+    <div><i>4</i>Greek yoghurt<span><u style="width:31.6%;background:var(--pro)"></u></span><b>6%</b></div>
+    <div><i>5</i>Salmon<span><u style="width:26.3%;background:var(--pro)"></u></span><b>5%</b></div>
+    <div><i>6</i>Milk<span><u style="width:15.8%;background:var(--pro)"></u></span><b>3%</b></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b>34.8<small>kg</small></b><span>of chicken breast</span></div>
+    <div class="tile"><b>10.2<small>kg</small></b><span>of whey powder</span></div>
+    <div class="tile"><b>612</b><span>eggs logged</span></div>
+  </div>
+</section>
+
+<!-- Carb sources and Fat sources repeat the block above with var(--carb) and var(--fat). -->
+
+<section class="card">
+  <p class="eyebrow"><i style="background:var(--st)"></i>Micronutrients</p>
+  <h2>Oats were your most nutrient-dense staple</h2>
+  <p class="sub">Median daily intake, with the top contributing foods:</p>
+  <div class="mic">
+    <div><b>Fibre</b><span>Oats 21%, lentils 12%</span><em>34<small>g</small></em></div>
+    <div><b>Iron</b><span>Oats 18%, beef 11%</span><em>12.1<small>mg</small></em></div>
+    <div><b>Calcium</b><span>Greek yoghurt 24%, milk 19%</span><em>940<small>mg</small></em></div>
+  </div>
+  <p class="sub" style="font-size:12.5px">Treat these as minimums, not a measure of adequacy. Many logged foods have no micronutrient data, so true intake is higher.</p>
+</section>
+
+<section class="card">
+  <p class="eyebrow"><i style="background:var(--wt)"></i>Weight trend</p>
+  <h2>Trend weight: 81.4 to 78.9 kg</h2>
+  <p class="sub">What the trend did, in one sentence. It filters out daily scale noise, which moved by as much as 1.2 kg overnight.</p>
+  <div class="legend"><span><i class="l" style="background:var(--wt)"></i>Trend weight</span><span><i style="background:var(--mute);opacity:.5;border-radius:50%;width:7px;height:7px"></i>Scale weight</span></div>
+  <div class="chartwrap">{{WT}}<div class="tip"></div></div>
+  <div class="tiles">
+    <div class="tile"><b>82.3<small>kg</small></b><span>highest scale weight, 9 Jan</span></div>
+    <div class="tile"><b>78.1<small>kg</small></b><span>lowest scale weight, 2 Dec</span></div>
+    <div class="tile"><b>78.9<small>kg</small></b><span>trend weight today</span></div>
+  </div>
+</section>
+
+<section class="card" data-img="expenditure">
+  <p class="eyebrow"><i style="background:var(--ex)"></i>Expenditure</p>
+  <h2>Expenditure held near 2,600 kcal</h2>
+  <p class="sub">What the estimate did and why, with a caveat if logging was patchy.</p>
+  <div class="chartwrap">{{EX}}<div class="tip"></div></div>
+</section>
+
+<section class="card" data-img="expenditure">
+  <p class="eyebrow">Up next</p>
+  <h2>Next phase: maintain at 79 kg</h2>
+  <p class="sub">The current goal, its rate, and the current calorie and protein targets.</p>
+</section>
+
+<section class="card">
+  <p class="eyebrow">Phases</p>
+  <h2>Three phases</h2>
+  <div class="phases">
+    <div class="ph cut"><b>Cut</b><span class="r">81.4 → 78.6 kg</span><span class="d">1 Jan – 30 Apr · intake 2,210, expenditure 2,640</span><span class="d r">120 days · −0.16 kg/wk</span></div>
+    <div class="ph"><b>Maintenance</b><span class="r">78.6 → 78.8 kg</span><span class="d">1 May – 31 Aug · intake 2,590, expenditure 2,610</span><span class="d r">123 days · +0.01 kg/wk</span></div>
+    <div class="ph gain"><b>Gaining phase</b><span class="r">78.8 → 78.9 kg</span><span class="d">1 Sep – 19 Dec · intake 2,700, expenditure 2,580</span><span class="d r">110 days · +0.01 kg/wk</span></div>
+  </div>
+  <p class="sub">Trend weight at the start and end of each phase, with the average weekly rate of change. Goals were adjusted 4 times.</p>
+</section>
+
+<section class="card">
+  <p class="eyebrow"><i style="background:var(--cal)"></i>Targets</p>
+  <h2>Within 10% of your calorie target on 214 of 330 days</h2>
+  <div class="tiles">
+    <div class="tile"><b>131</b><span>days within 5%</span></div>
+    <div class="tile"><b>−41<small>kcal</small></b><span>average deviation from target</span></div>
+    <div class="tile"><b>198</b><span>days at or over protein target</span></div>
+  </div>
+  <p class="sub">Closest day: 8 June, with 2,600 kcal logged against a 2,600 kcal target. No pass or fail here. The targets adapt to what you actually do.</p>
+</section>
+
+<section class="card">
+  <p class="eyebrow"><i style="background:var(--st)"></i>Steps</p>
+  <h2>8,020 steps a day on average</h2>
+  <p class="sub">2,839,000 steps this year. One fact about the pattern.</p>
+  <div class="chartwrap">{{ST}}</div>
+  <div class="tiles">
+    <div class="tile"><b>24,310</b><span>highest day, 6 Aug</span></div>
+    <div class="tile"><b>88</b><span>days over 10,000</span></div>
+    <div class="tile"><b style="font-size:18px;line-height:1.5">Saturday</b><span>most active weekday</span></div>
+  </div>
+</section>
+
+<p class="sub" style="padding:4px 6px;font-size:12.5px">Covers 1 January to 19 December 2026; today is still in progress. State here anything that shapes the numbers: logged days only, medians, combined food names. Unofficial: not made by, affiliated with or endorsed by MacroFactor.</p>
